@@ -1,0 +1,35 @@
+{
+  "name": "bharat-gen",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test logic.test.mjs && node audit.mjs",
+    "start": "node server.mjs",
+    "probe": "node probe.mjs",
+    "benchmark": "node benchmark.mjs",
+    "benchmark:offline": "node benchmark.mjs --offline",
+    "verify:live": "node verify-live.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/noto-sans-bengali": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
+    "@fontsource/noto-sans-telugu": "^5.3.1",
+    "@mapbox/vector-tile": "^3.0.0",
+    "esbuild": "^0.28.2",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^2.0.0",
+    "lucide-react": "^1.93.0",
+    "pbf": "^5.2.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}

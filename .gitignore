@@ -1,0 +1,21 @@
+node_modules/
+# Local secrets and environment file variants
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+.envrc.*
+.env~*
+!/.env.example
+*.sqlite*
+public/app.js
+public/app.css
+public/*.woff2
+public/*.png
+
+
+*.zip
+*.log
+.cache/
+audit/

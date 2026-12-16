@@ -1,0 +1,1917 @@
+{
+  "generated": "2026-12-16T16:42:20.783Z",
+  "runtime": "v26.13.0",
+  "synthetic": true,
+  "documents": [
+    {
+      "text": "Water for school",
+      "place": "Howrah",
+      "hours": 3,
+      "stock": 10
+    },
+    {
+      "text": "Food at camp",
+      "place": "Shibpur",
+      "hours": 3,
+      "stock": 10
+    },
+    {
+      "text": "Medical kits at hospital",
+      "place": "Sealdah",
+      "hours": 3,
+      "stock": 10
+    },
+    {
+      "text": "Blankets at station",
+      "place": "Burrabazar",
+      "hours": 3,
+      "stock": 10
+    },
+    {
+      "text": "Shelter for children",
+      "place": "Alipore",
+      "hours": 3,
+      "stock": 10
+    },
+    {
+      "text": "Drinking water",
+      "place": "Rajpur",
+      "hours": 1,
+      "stock": 10
+    },
+    {
+      "text": "Food packets",
+      "place": "Howrah",
+      "hours": 26,
+      "stock": 100
+    },
+    {
+      "text": "Winter blankets",
+      "place": "Howrah",
+      "hours": 4,
+      "stock": 0
+    }
+  ],
+  "methods": {
+    "keyword": {
+      "retrieval": {
+        "accuracy": 0.0833,
+        "mrr": 0.1667,
+        "ranking": {
+          "n": 24,
+          "medianMs": 0.0143,
+          "p95Ms": 0.0256
+        },
+        "byLanguage": {
+          "Bengali": 0,
+          "Hindi": 0,
+          "English": 0,
+          "Marathi": 0,
+          "Tamil": 0,
+          "Telugu": 0,
+          "Hinglish": 0.6667
+        },
+        "rows": [
+          {
+            "q": "পানি দরকার স্কুলে",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "शिविर में भोजन",
+            "target": "Food at camp",
+            "language": "Hindi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "হাসপাতালে ওষুধ",
+            "target": "Medical kits at hospital",
+            "language": "Bengali",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "स्टेशन पर कंबल",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "শিশুদের তাঁবু",
+            "target": "Shelter for children",
+            "language": "Bengali",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "drinking water",
+            "target": "Water for school",
+            "language": "English",
+            "first": "Drinking water",
+            "rank": 2
+          },
+          {
+            "q": "food packets",
+            "target": "Food at camp",
+            "language": "English",
+            "first": "Food packets",
+            "rank": 2
+          },
+          {
+            "q": "urgent medicine",
+            "target": "Medical kits at hospital",
+            "language": "English",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "winter blankets",
+            "target": "Blankets at station",
+            "language": "English",
+            "first": "Winter blankets",
+            "rank": 2
+          },
+          {
+            "q": "tent for child",
+            "target": "Shelter for children",
+            "language": "English",
+            "first": "Water for school",
+            "rank": 2
+          },
+          {
+            "q": "পানীয় প্রয়োজন",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "रजाई चाहिए",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "शाळेत पिण्याचे पाणी हवे",
+            "target": "Water for school",
+            "language": "Marathi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "छावणीत जेवणाची गरज आहे",
+            "target": "Food at camp",
+            "language": "Marathi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "स्थानकावर चादरी हव्या आहेत",
+            "target": "Blankets at station",
+            "language": "Marathi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "பள்ளிக்கு குடிநீர் தேவை",
+            "target": "Water for school",
+            "language": "Tamil",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "முகாமில் உணவு வேண்டும்",
+            "target": "Food at camp",
+            "language": "Tamil",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "மருத்துவமனைக்கு மருந்து தேவை",
+            "target": "Medical kits at hospital",
+            "language": "Tamil",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "పాఠశాలకు తాగునీరు కావాలి",
+            "target": "Water for school",
+            "language": "Telugu",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "target": "Blankets at station",
+            "language": "Telugu",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "పిల్లలకు గుడారాలు కావాలి",
+            "target": "Shelter for children",
+            "language": "Telugu",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "camp mein khana chahiye",
+            "target": "Food at camp",
+            "language": "Hinglish",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "hospital ke liye dawai bhejo",
+            "target": "Medical kits at hospital",
+            "language": "Hinglish",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "bachchon ko rehne ki jagah chahiye",
+            "target": "Shelter for children",
+            "language": "Hinglish",
+            "first": null,
+            "rank": 0
+          }
+        ]
+      },
+      "duplicates": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.2,
+        "recall": 0.1111,
+        "f1": 0.1429,
+        "accuracy": 0.25,
+        "rows": [
+          {
+            "a": "Water for the school",
+            "b": "স্কুলে জল চাই",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "शिविर में भोजन",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 3,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Blankets at station",
+            "b": "स्टेशन पर कंबल",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 4,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "First aid at camp",
+            "b": "শিবিরে ওষুধ",
+            "item": 2,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Shelter for children",
+            "b": "শিশুদের থাকার জায়গা চাই",
+            "item": 4,
+            "other": 4,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Drinking water",
+            "b": "water",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 24,
+            "km": 0,
+            "sim": 0.7071067811865475,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Water for school",
+            "b": "Water for school",
+            "item": 0,
+            "other": 0,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 1.0000000000000002,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "Food at camp",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 25,
+            "km": 0,
+            "sim": 1.0000000000000002,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Urgent aid at school",
+            "b": "Urgent aid at school",
+            "item": 1,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Blankets for school",
+            "b": "Blankets at station",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.33333333333333337,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Water at north camp",
+            "b": "Water at south camp",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.75,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Tents at station",
+            "b": "স্টেশনে তাঁবু",
+            "item": 4,
+            "other": 4,
+            "place": "Behala",
+            "hours": 40,
+            "km": 10.446628080390452,
+            "sim": 0,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Water at school",
+            "b": "शाळेत पिण्याचे पाणी हवे",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "முகாமில் உணவு வேண்டும்",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Blankets at station",
+            "b": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "camp mein khana chahiye",
+            "item": 1,
+            "other": 1,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 0.2886751345948129,
+            "expected": false,
+            "predicted": false
+          }
+        ]
+      }
+    },
+    "dictionary": {
+      "retrieval": {
+        "accuracy": 0.5,
+        "mrr": 0.5,
+        "ranking": {
+          "n": 24,
+          "medianMs": 0.0191,
+          "p95Ms": 0.0248
+        },
+        "byLanguage": {
+          "Bengali": 0.75,
+          "Hindi": 0.6667,
+          "English": 1,
+          "Marathi": 0,
+          "Tamil": 0,
+          "Telugu": 0,
+          "Hinglish": 0.6667
+        },
+        "rows": [
+          {
+            "q": "পানি দরকার স্কুলে",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "शिविर में भोजन",
+            "target": "Food at camp",
+            "language": "Hindi",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "হাসপাতালে ওষুধ",
+            "target": "Medical kits at hospital",
+            "language": "Bengali",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "स्टेशन पर कंबल",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "শিশুদের তাঁবু",
+            "target": "Shelter for children",
+            "language": "Bengali",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "drinking water",
+            "target": "Water for school",
+            "language": "English",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "food packets",
+            "target": "Food at camp",
+            "language": "English",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "urgent medicine",
+            "target": "Medical kits at hospital",
+            "language": "English",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "winter blankets",
+            "target": "Blankets at station",
+            "language": "English",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "tent for child",
+            "target": "Shelter for children",
+            "language": "English",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "পানীয় প্রয়োজন",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "रजाई चाहिए",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "शाळेत पिण्याचे पाणी हवे",
+            "target": "Water for school",
+            "language": "Marathi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "छावणीत जेवणाची गरज आहे",
+            "target": "Food at camp",
+            "language": "Marathi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "स्थानकावर चादरी हव्या आहेत",
+            "target": "Blankets at station",
+            "language": "Marathi",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "பள்ளிக்கு குடிநீர் தேவை",
+            "target": "Water for school",
+            "language": "Tamil",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "முகாமில் உணவு வேண்டும்",
+            "target": "Food at camp",
+            "language": "Tamil",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "மருத்துவமனைக்கு மருந்து தேவை",
+            "target": "Medical kits at hospital",
+            "language": "Tamil",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "పాఠశాలకు తాగునీరు కావాలి",
+            "target": "Water for school",
+            "language": "Telugu",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "target": "Blankets at station",
+            "language": "Telugu",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "పిల్లలకు గుడారాలు కావాలి",
+            "target": "Shelter for children",
+            "language": "Telugu",
+            "first": null,
+            "rank": 0
+          },
+          {
+            "q": "camp mein khana chahiye",
+            "target": "Food at camp",
+            "language": "Hinglish",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "hospital ke liye dawai bhejo",
+            "target": "Medical kits at hospital",
+            "language": "Hinglish",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "bachchon ko rehne ki jagah chahiye",
+            "target": "Shelter for children",
+            "language": "Hinglish",
+            "first": null,
+            "rank": 0
+          }
+        ]
+      },
+      "duplicates": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.6667,
+        "f1": 0.7059,
+        "accuracy": 0.6875,
+        "rows": [
+          {
+            "a": "Water for the school",
+            "b": "স্কুলে জল চাই",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.9014978717104176,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "शिविर में भोजन",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 3,
+            "km": 0,
+            "sim": 0.9142857142857143,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Blankets at station",
+            "b": "स्टेशन पर कंबल",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 4,
+            "km": 0,
+            "sim": 0.9142857142857143,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "First aid at camp",
+            "b": "শিবিরে ওষুধ",
+            "item": 2,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.914659120760047,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Shelter for children",
+            "b": "শিশুদের থাকার জায়গা চাই",
+            "item": 4,
+            "other": 4,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.6047431568147635,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Drinking water",
+            "b": "water",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 24,
+            "km": 0,
+            "sim": 0.9718253158075502,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Water for school",
+            "b": "Water for school",
+            "item": 0,
+            "other": 0,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 1,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "Food at camp",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 25,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Urgent aid at school",
+            "b": "Urgent aid at school",
+            "item": 1,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Blankets for school",
+            "b": "Blankets at station",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.4857142857142857,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Water at north camp",
+            "b": "Water at south camp",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.9722222222222222,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Tents at station",
+            "b": "স্টেশনে তাঁবু",
+            "item": 4,
+            "other": 4,
+            "place": "Behala",
+            "hours": 40,
+            "km": 10.446628080390452,
+            "sim": 0.9276336570439173,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Water at school",
+            "b": "शाळेत पिण्याचे पाणी हवे",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "முகாமில் உணவு வேண்டும்",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Blankets at station",
+            "b": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "camp mein khana chahiye",
+            "item": 1,
+            "other": 1,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 0.6425396041156862,
+            "expected": false,
+            "predicted": false
+          }
+        ]
+      }
+    },
+    "param2": {
+      "retrieval": {
+        "accuracy": 0.7917,
+        "mrr": 0.8833,
+        "ranking": {
+          "n": 24,
+          "medianMs": 2.0959,
+          "p95Ms": 2.8138
+        },
+        "byLanguage": {
+          "Bengali": 0.75,
+          "Hindi": 0.6667,
+          "English": 0.4,
+          "Marathi": 1,
+          "Tamil": 1,
+          "Telugu": 1,
+          "Hinglish": 1
+        },
+        "rows": [
+          {
+            "q": "পানি দরকার স্কুলে",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "शिविर में भोजन",
+            "target": "Food at camp",
+            "language": "Hindi",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "হাসপাতালে ওষুধ",
+            "target": "Medical kits at hospital",
+            "language": "Bengali",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "स्टेशन पर कंबल",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "শিশুদের তাঁবু",
+            "target": "Shelter for children",
+            "language": "Bengali",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "drinking water",
+            "target": "Water for school",
+            "language": "English",
+            "first": "Drinking water",
+            "rank": 2
+          },
+          {
+            "q": "food packets",
+            "target": "Food at camp",
+            "language": "English",
+            "first": "Food packets",
+            "rank": 2
+          },
+          {
+            "q": "urgent medicine",
+            "target": "Medical kits at hospital",
+            "language": "English",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "winter blankets",
+            "target": "Blankets at station",
+            "language": "English",
+            "first": "Winter blankets",
+            "rank": 2
+          },
+          {
+            "q": "tent for child",
+            "target": "Shelter for children",
+            "language": "English",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "পানীয় প্রয়োজন",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": "Drinking water",
+            "rank": 2
+          },
+          {
+            "q": "रजाई चाहिए",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": "Drinking water",
+            "rank": 5
+          },
+          {
+            "q": "शाळेत पिण्याचे पाणी हवे",
+            "target": "Water for school",
+            "language": "Marathi",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "छावणीत जेवणाची गरज आहे",
+            "target": "Food at camp",
+            "language": "Marathi",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "स्थानकावर चादरी हव्या आहेत",
+            "target": "Blankets at station",
+            "language": "Marathi",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "பள்ளிக்கு குடிநீர் தேவை",
+            "target": "Water for school",
+            "language": "Tamil",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "முகாமில் உணவு வேண்டும்",
+            "target": "Food at camp",
+            "language": "Tamil",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "மருத்துவமனைக்கு மருந்து தேவை",
+            "target": "Medical kits at hospital",
+            "language": "Tamil",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "పాఠశాలకు తాగునీరు కావాలి",
+            "target": "Water for school",
+            "language": "Telugu",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "target": "Blankets at station",
+            "language": "Telugu",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "పిల్లలకు గుడారాలు కావాలి",
+            "target": "Shelter for children",
+            "language": "Telugu",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "camp mein khana chahiye",
+            "target": "Food at camp",
+            "language": "Hinglish",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "hospital ke liye dawai bhejo",
+            "target": "Medical kits at hospital",
+            "language": "Hinglish",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "bachchon ko rehne ki jagah chahiye",
+            "target": "Shelter for children",
+            "language": "Hinglish",
+            "first": "Shelter for children",
+            "rank": 1
+          }
+        ]
+      },
+      "duplicates": {
+        "tp": 9,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.5625,
+        "recall": 1,
+        "f1": 0.72,
+        "accuracy": 0.5625,
+        "rows": [
+          {
+            "a": "Water for the school",
+            "b": "স্কুলে জল চাই",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.9148969550993338,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "शिविर में भोजन",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 3,
+            "km": 0,
+            "sim": 0.8680341310500266,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Blankets at station",
+            "b": "स्टेशन पर कंबल",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 4,
+            "km": 0,
+            "sim": 0.8827533881008675,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "First aid at camp",
+            "b": "শিবিরে ওষুধ",
+            "item": 2,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.7099761219826907,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Shelter for children",
+            "b": "শিশুদের থাকার জায়গা চাই",
+            "item": 4,
+            "other": 4,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.8360420193685228,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Drinking water",
+            "b": "water",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 24,
+            "km": 0,
+            "sim": 0.8662392512749869,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Water for school",
+            "b": "Water for school",
+            "item": 0,
+            "other": 0,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 0.9999999999999998,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "Food at camp",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 25,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Urgent aid at school",
+            "b": "Urgent aid at school",
+            "item": 1,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Blankets for school",
+            "b": "Blankets at station",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.7452405231688075,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Water at north camp",
+            "b": "Water at south camp",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.8854053601695299,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Tents at station",
+            "b": "স্টেশনে তাঁবু",
+            "item": 4,
+            "other": 4,
+            "place": "Behala",
+            "hours": 40,
+            "km": 10.446628080390452,
+            "sim": 0.8148035681298855,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Water at school",
+            "b": "शाळेत पिण्याचे पाणी हवे",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0.89741259865585,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "முகாமில் உணவு வேண்டும்",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.8464700951808933,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Blankets at station",
+            "b": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0.7989179681986741,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "camp mein khana chahiye",
+            "item": 1,
+            "other": 1,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 0.932757841343271,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      }
+    },
+    "hybrid": {
+      "retrieval": {
+        "accuracy": 0.9583,
+        "mrr": 0.9688,
+        "ranking": {
+          "n": 24,
+          "medianMs": 1.6602,
+          "p95Ms": 1.8876
+        },
+        "byLanguage": {
+          "Bengali": 1,
+          "Hindi": 0.6667,
+          "English": 1,
+          "Marathi": 1,
+          "Tamil": 1,
+          "Telugu": 1,
+          "Hinglish": 1
+        },
+        "rows": [
+          {
+            "q": "পানি দরকার স্কুলে",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "शिविर में भोजन",
+            "target": "Food at camp",
+            "language": "Hindi",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "হাসপাতালে ওষুধ",
+            "target": "Medical kits at hospital",
+            "language": "Bengali",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "स्टेशन पर कंबल",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "শিশুদের তাঁবু",
+            "target": "Shelter for children",
+            "language": "Bengali",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "drinking water",
+            "target": "Water for school",
+            "language": "English",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "food packets",
+            "target": "Food at camp",
+            "language": "English",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "urgent medicine",
+            "target": "Medical kits at hospital",
+            "language": "English",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "winter blankets",
+            "target": "Blankets at station",
+            "language": "English",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "tent for child",
+            "target": "Shelter for children",
+            "language": "English",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "পানীয় প্রয়োজন",
+            "target": "Water for school",
+            "language": "Bengali",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "रजाई चाहिए",
+            "target": "Blankets at station",
+            "language": "Hindi",
+            "first": "Water for school",
+            "rank": 4
+          },
+          {
+            "q": "शाळेत पिण्याचे पाणी हवे",
+            "target": "Water for school",
+            "language": "Marathi",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "छावणीत जेवणाची गरज आहे",
+            "target": "Food at camp",
+            "language": "Marathi",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "स्थानकावर चादरी हव्या आहेत",
+            "target": "Blankets at station",
+            "language": "Marathi",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "பள்ளிக்கு குடிநீர் தேவை",
+            "target": "Water for school",
+            "language": "Tamil",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "முகாமில் உணவு வேண்டும்",
+            "target": "Food at camp",
+            "language": "Tamil",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "மருத்துவமனைக்கு மருந்து தேவை",
+            "target": "Medical kits at hospital",
+            "language": "Tamil",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "పాఠశాలకు తాగునీరు కావాలి",
+            "target": "Water for school",
+            "language": "Telugu",
+            "first": "Water for school",
+            "rank": 1
+          },
+          {
+            "q": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "target": "Blankets at station",
+            "language": "Telugu",
+            "first": "Blankets at station",
+            "rank": 1
+          },
+          {
+            "q": "పిల్లలకు గుడారాలు కావాలి",
+            "target": "Shelter for children",
+            "language": "Telugu",
+            "first": "Shelter for children",
+            "rank": 1
+          },
+          {
+            "q": "camp mein khana chahiye",
+            "target": "Food at camp",
+            "language": "Hinglish",
+            "first": "Food at camp",
+            "rank": 1
+          },
+          {
+            "q": "hospital ke liye dawai bhejo",
+            "target": "Medical kits at hospital",
+            "language": "Hinglish",
+            "first": "Medical kits at hospital",
+            "rank": 1
+          },
+          {
+            "q": "bachchon ko rehne ki jagah chahiye",
+            "target": "Shelter for children",
+            "language": "Hinglish",
+            "first": "Shelter for children",
+            "rank": 1
+          }
+        ]
+      },
+      "duplicates": {
+        "tp": 9,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8182,
+        "recall": 1,
+        "f1": 0.9,
+        "accuracy": 0.875,
+        "rows": [
+          {
+            "a": "Water for the school",
+            "b": "স্কুলে জল চাই",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.9148969550993338,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "शिविर में भोजन",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 3,
+            "km": 0,
+            "sim": 0.8680341310500266,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Blankets at station",
+            "b": "स्टेशन पर कंबल",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 4,
+            "km": 0,
+            "sim": 0.8827533881008675,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "First aid at camp",
+            "b": "শিবিরে ওষুধ",
+            "item": 2,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.7099761219826907,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Shelter for children",
+            "b": "শিশুদের থাকার জায়গা চাই",
+            "item": 4,
+            "other": 4,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.8360420193685228,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Drinking water",
+            "b": "water",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 24,
+            "km": 0,
+            "sim": 0.8662392512749869,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Water for school",
+            "b": "Water for school",
+            "item": 0,
+            "other": 0,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 0.9999999999999998,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Food at camp",
+            "b": "Food at camp",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 25,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Urgent aid at school",
+            "b": "Urgent aid at school",
+            "item": 1,
+            "other": 2,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 1,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Blankets for school",
+            "b": "Blankets at station",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 2,
+            "km": 0,
+            "sim": 0.7452405231688075,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Water at north camp",
+            "b": "Water at south camp",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.8854053601695299,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "a": "Tents at station",
+            "b": "স্টেশনে তাঁবু",
+            "item": 4,
+            "other": 4,
+            "place": "Behala",
+            "hours": 40,
+            "km": 10.446628080390452,
+            "sim": 0.8148035681298855,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "a": "Water at school",
+            "b": "शाळेत पिण्याचे पाणी हवे",
+            "item": 0,
+            "other": 0,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0.89741259865585,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "முகாமில் உணவு வேண்டும்",
+            "item": 1,
+            "other": 1,
+            "place": "Howrah",
+            "hours": 1,
+            "km": 0,
+            "sim": 0.8464700951808933,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Blankets at station",
+            "b": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+            "item": 3,
+            "other": 3,
+            "place": "Howrah",
+            "hours": 6,
+            "km": 0,
+            "sim": 0.7989179681986741,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "a": "Food at camp",
+            "b": "camp mein khana chahiye",
+            "item": 1,
+            "other": 1,
+            "place": "Rajpur",
+            "hours": 1,
+            "km": 18.749222443877617,
+            "sim": 0.932757841343271,
+            "expected": false,
+            "predicted": false
+          }
+        ]
+      }
+    }
+  },
+  "allocation": [
+    {
+      "requests": 100,
+      "centres": 6,
+      "transfers": 105,
+      "units": 1827,
+      "violations": 0,
+      "n": 10,
+      "medianMs": 0.3854,
+      "p95Ms": 0.954
+    },
+    {
+      "requests": 1000,
+      "centres": 6,
+      "transfers": 815,
+      "units": 18540,
+      "violations": 0,
+      "n": 10,
+      "medianMs": 1.6286,
+      "p95Ms": 2.4283
+    },
+    {
+      "requests": 10000,
+      "centres": 6,
+      "transfers": 7936,
+      "units": 185619,
+      "violations": 0,
+      "n": 10,
+      "medianMs": 14.4627,
+      "p95Ms": 18.7607
+    }
+  ],
+  "workflows": {
+    "category": {
+      "accuracy": 0.75,
+      "latency": {
+        "n": 24,
+        "medianMs": 4,
+        "p95Ms": 5
+      },
+      "rows": [
+        {
+          "text": "পানি দরকার স্কুলে",
+          "expected": "Drinking water",
+          "first": "Drinking water",
+          "rank": 1,
+          "ms": 5
+        },
+        {
+          "text": "शिविर में भोजन",
+          "expected": "Food packets",
+          "first": "Shelter tents",
+          "rank": 2,
+          "ms": 5
+        },
+        {
+          "text": "হাসপাতালে ওষুধ",
+          "expected": "Medical kits",
+          "first": "Medical kits",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "स्टेशन पर कंबल",
+          "expected": "Blankets",
+          "first": "Shelter tents",
+          "rank": 2,
+          "ms": 4
+        },
+        {
+          "text": "শিশুদের তাঁবু",
+          "expected": "Shelter tents",
+          "first": "Shelter tents",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "drinking water",
+          "expected": "Drinking water",
+          "first": "Drinking water",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "food packets",
+          "expected": "Food packets",
+          "first": "Food packets",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "urgent medicine",
+          "expected": "Medical kits",
+          "first": "Medical kits",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "winter blankets",
+          "expected": "Blankets",
+          "first": "Blankets",
+          "rank": 1,
+          "ms": 3
+        },
+        {
+          "text": "tent for child",
+          "expected": "Shelter tents",
+          "first": "Shelter tents",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "পানীয় প্রয়োজন",
+          "expected": "Drinking water",
+          "first": "Drinking water",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "रजाई चाहिए",
+          "expected": "Blankets",
+          "first": "Drinking water",
+          "rank": 3,
+          "ms": 4
+        },
+        {
+          "text": "शाळेत पिण्याचे पाणी हवे",
+          "expected": "Drinking water",
+          "first": "Drinking water",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "छावणीत जेवणाची गरज आहे",
+          "expected": "Food packets",
+          "first": "Food packets",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "स्थानकावर चादरी हव्या आहेत",
+          "expected": "Blankets",
+          "first": "Shelter tents",
+          "rank": 2,
+          "ms": 4
+        },
+        {
+          "text": "பள்ளிக்கு குடிநீர் தேவை",
+          "expected": "Drinking water",
+          "first": "Drinking water",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "முகாமில் உணவு வேண்டும்",
+          "expected": "Food packets",
+          "first": "Food packets",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "மருத்துவமனைக்கு மருந்து தேவை",
+          "expected": "Medical kits",
+          "first": "Medical kits",
+          "rank": 1,
+          "ms": 5
+        },
+        {
+          "text": "పాఠశాలకు తాగునీరు కావాలి",
+          "expected": "Drinking water",
+          "first": "Drinking water",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "స్టేషన్ వద్ద దుప్పట్లు కావాలి",
+          "expected": "Blankets",
+          "first": "Shelter tents",
+          "rank": 2,
+          "ms": 4
+        },
+        {
+          "text": "పిల్లలకు గుడారాలు కావాలి",
+          "expected": "Shelter tents",
+          "first": "Shelter tents",
+          "rank": 1,
+          "ms": 4
+        },
+        {
+          "text": "camp mein khana chahiye",
+          "expected": "Food packets",
+          "first": "Shelter tents",
+          "rank": 2,
+          "ms": 4
+        },
+        {
+          "text": "hospital ke liye dawai bhejo",
+          "expected": "Medical kits",
+          "first": "Medical kits",
+          "rank": 1,
+          "ms": 5
+        },
+        {
+          "text": "bachchon ko rehne ki jagah chahiye",
+          "expected": "Shelter tents",
+          "first": "Shelter tents",
+          "rank": 1,
+          "ms": 5
+        }
+      ]
+    },
+    "suppliers": {
+      "accuracy": 0.8571,
+      "latency": {
+        "n": 7,
+        "medianMs": 1037,
+        "p95Ms": 6899
+      },
+      "rows": [
+        {
+          "text": "Drinking water and food packets",
+          "expected": "Shibpur",
+          "first": "Shibpur",
+          "rank": 1,
+          "ms": 6899
+        },
+        {
+          "text": "पानी और दवा चाहिए",
+          "expected": "Sealdah",
+          "first": "Sealdah",
+          "rank": 1,
+          "ms": 1380
+        },
+        {
+          "text": "জল ও কম্বল দরকার",
+          "expected": "Alipore",
+          "first": "Kasba",
+          "rank": 2,
+          "ms": 1028
+        },
+        {
+          "text": "Paani aur tent chahiye",
+          "expected": "Kasba",
+          "first": "Kasba",
+          "rank": 1,
+          "ms": 799
+        },
+        {
+          "text": "पाणी आणि अन्न हवे",
+          "expected": "Shibpur",
+          "first": "Shibpur",
+          "rank": 1,
+          "ms": 959
+        },
+        {
+          "text": "குடிநீர் மற்றும் மருந்து தேவை",
+          "expected": "Sealdah",
+          "first": "Sealdah",
+          "rank": 1,
+          "ms": 1227
+        },
+        {
+          "text": "నీరు మరియు దుప్పట్లు కావాలి",
+          "expected": "Alipore",
+          "first": "Alipore",
+          "rank": 1,
+          "ms": 1037
+        }
+      ]
+    }
+  },
+  "cloud": {
+    "status": "validated",
+    "uniqueTexts": 45,
+    "network": {
+      "n": 53,
+      "medianMs": 1212.19,
+      "p95Ms": 1837.44
+    },
+    "connection": "validated",
+    "dimension": 2048,
+    "norm": 1,
+    "ms": 1027.9,
+    "modelEcho": true,
+    "at": "2026-12-16T16:43:27.715Z",
+    "hits": 172,
+    "entries": 62
+  }
+}
