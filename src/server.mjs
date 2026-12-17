@@ -573,13 +573,15 @@ createServer(async (req, res) => {
       });
       return res.end(readFileSync("evaluation/benchmark.json"));
     }
+        const filePath = new URL("../public/" + file, import.meta.url);
     if (
       !/^[\w.-]+\.(html|js|css|svg|woff2?|png)$/.test(file) ||
-      !existsSync("public/" + file)
+      !existsSync(filePath)
     ) {
       res.writeHead(404);
       return res.end();
     }
+
     res.setHeader(
       "Content-Type",
       {
