@@ -9,7 +9,7 @@ export const deployment = Object.freeze({
 
 // Server only. Keep secrets out of child processes, public state and logs.
 export function readBharatGenConfig() {
-  const file = new URL("./.env", import.meta.url);
+  const file = new URL("../.env", import.meta.url);
   const local = existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {};
   const value = (name) => (process.env[name] ?? local[name] ?? "").trim();
   const key = value("BHARATGEN_API_KEY");

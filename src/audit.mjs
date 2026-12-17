@@ -2,9 +2,10 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 fs.mkdirSync("audit", { recursive: true });
+import { journey } from "./journey.mjs";
 import { workflows } from "./flows.mjs";
 import { spawn } from "node:child_process";
-const server = spawn(process.execPath, ["server.mjs"], {
+const server = spawn(process.execPath, ["src/server.mjs"], {
   env: {
     ...process.env,
     SAHAY_DB: ":memory:",
@@ -21,17 +22,21 @@ await new Promise((res, rej) => {
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const page = await browser.newPage();
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(10000);
   let failures = [];
   page.on("pageerror", (e) => {
     console.error(e);
     failures.push(e.message);
   });
-  await page.goto("http://127.0.0.1:" + 4199);
+  const home = "http://127.0.0.1:4199/";
+  assert.equal((await page.request.get(home)).status(), 200);
+  await journey(browser, home);
+  await page.goto(home + "?preview=1");
+  await page.getByText("Explore command centre").click();
   await page.waitForSelector(".metric");
   for (let width of [1440, 360, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: width === 360 ? 800 : 990 });
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 10; i++) {
       if (width <= 1000) await page.getByTitle("Open menu").click();
       await page.locator("nav button").nth(i).click();
       await page.waitForTimeout(i < 2 ? 1000 : 180);
@@ -47,7 +52,7 @@ try {
       });
     }
   }
-  console.log("35 views checked", failures);
+  console.log("50 views checked", failures);
   await workflows(page);
   assert.equal(failures.length, 0);
 } finally {

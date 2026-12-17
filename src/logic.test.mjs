@@ -97,3 +97,59 @@ test("The lab default reproduces the operational rule for each synthetic pair", 
   }
   assert.equal(evaluateMatches(1).tp <= results.tp, true);
 });
+
+import { simulate } from "./scenario.mjs";
+import { copy } from "./languages.mjs";
+import { readFileSync } from "node:fs";
+test("Scenario changes cannot consume persistent demand or inventory", () => {
+  const d = { reports: [report], centres: [{ place: "Shibpur", stock: [18] }] };
+  const original = structuredClone(d);
+  const settings = {
+    count: 4,
+    item: 0,
+    capacity: 100,
+    intensity: 100,
+    outage: "None",
+  };
+  const baseline = simulate(d, settings);
+  assert.equal(baseline.covered, 18);
+  assert.equal(baseline.unmet, 22);
+  assert.equal(baseline.violations, 0);
+  assert.equal(simulate(d, { ...settings, outage: "Shibpur" }).covered, 0);
+  assert.equal(simulate(d, { ...settings, capacity: 300 }).coverage, 100);
+  assert.deepEqual(d, original);
+});
+test("Reject explicit negation, committed demand and cross-event links", () => {
+  for (const change of [
+    { text: "Water is not needed" },
+    { text: "पानी नहीं चाहिए" },
+    { sent: 10 },
+    { disaster: "Cyclone relief" },
+  ])
+    assert.equal(match(report, { ...report, ...change }, 1).eligible, false);
+});
+test("Language dictionaries cover all ten selectors and core instructions", () => {
+  assert.equal(Object.keys(copy).length, 10);
+  for (const row of Object.values(copy)) {
+    assert.equal(row.length, 22);
+    assert.ok(row.every((x) => x.trim()));
+  }
+});
+test("Replay matrices are symmetric and hold out new retrieval texts", () => {
+  const data = (file) =>
+    JSON.parse(readFileSync("evaluation/" + file + ".json"));
+  const replay = data("replay");
+  assert.equal(replay.dimension, 2048);
+  replay.scores.forEach((row, i) => {
+    assert.equal(row.length, replay.texts.length);
+    assert.ok(Math.abs(row[i] - 1) < 1e-8);
+    row.forEach((v, j) => {
+      assert.ok(Math.abs(v) <= 1);
+      assert.equal(v, replay.scores[j][i]);
+    });
+  });
+  for (const r of data("extension").rows) {
+    assert.ok(!cases.some(([q]) => q === r.text));
+    assert.equal(r.param2, r.scores.indexOf(Math.max(...r.scores)));
+  }
+});

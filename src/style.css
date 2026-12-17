@@ -32,6 +32,10 @@ textarea {
     "Noto Sans Bengali",
     "Noto Sans Tamil",
     "Noto Sans Telugu",
+    "Noto Sans Gujarati",
+    "Noto Sans Kannada",
+    "Noto Sans Malayalam",
+    "Noto Sans Gurmukhi",
     sans-serif;
   color: inherit;
 }
@@ -115,7 +119,10 @@ button {
   border-radius: 7px;
   min-height: 34px;
   padding: 5px;
-  transition: background-color 150ms, color 150ms, border-color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    border-color 150ms;
 }
 button:where(:enabled):hover {
   background: var(--hover);
@@ -278,16 +285,22 @@ nav button[aria-current] b {
 }
 .status {
   background: var(--bg);
-  padding: 14px;
+  padding: 10px;
   border-radius: 10px;
   border: 1px solid var(--line);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12px;
   margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px 16px;
 }
-.status small {
-  margin-top: 7px;
-  font-weight: 480;
+.status span {
+  padding-left: 15px;
+}
+.status span i {
+  margin-left: -15px;
+  margin-right: 7px;
 }
 .status i,
 .bell i,
@@ -299,7 +312,7 @@ nav button[aria-current] b {
   margin-right: 9px;
   background: #f59e0b;
 }
-.status small i {
+.status .connected i {
   background: #16a34a;
 }
 .bad {
@@ -1206,6 +1219,8 @@ textarea {
 }
 .compactStatus {
   display: none;
+  margin-top: 0;
+  flex-flow: row wrap;
 }
 nav button {
   margin-block: 4px;
@@ -1273,7 +1288,9 @@ dialog::backdrop {
   background: rgb(2 6 23 / 72%);
 }
 .dark .place {
-  text-shadow: 0 1px 3px #020617, 0 0 2px #020617;
+  text-shadow:
+    0 1px 3px #020617,
+    0 0 2px #020617;
 }
 @media (min-width: 1201px) {
   .top {
@@ -1303,11 +1320,11 @@ dialog::backdrop {
   }
 }
 .collapsed .compactStatus {
-  display: block;
+  display: flex;
 }
 @media (max-width: 1000px) {
   .compactStatus {
-    display: block;
+    display: flex;
     margin-bottom: -6px;
   }
 }

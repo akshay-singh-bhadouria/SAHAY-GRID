@@ -1,0 +1,526 @@
+.app:not(.dark) {
+  --bg: #f2f6f8;
+  --ink: #0a2036;
+  --teal: #006e66;
+  --line: #dce5ea;
+  --card-shadow: 0 4px 16px #10274007;
+}
+.app aside,
+.mast {
+  --ink: white;
+  --panel: #091e33;
+  --body: #e0ecf5;
+  --muted: #a4b9ce;
+  --soft: #123d47;
+  --teal: #67ead3;
+  --bg: #102940;
+  --hover: #14344b;
+  --line: #254057;
+  --red: #ff9d98;
+  background: #091e33;
+  color: #e0ecf5;
+}
+.app aside {
+  background: linear-gradient(175deg, #081c33, #0c2539);
+  scrollbar-width: thin;
+  scrollbar-color: #33506a transparent;
+}
+.brand {
+  border-bottom: 1px solid #254057;
+  margin-bottom: 4px;
+}
+.brand svg,
+.wordmark svg {
+  flex: none;
+}
+.brand svg path:first-child,
+.brand rect {
+  fill: #42dec7;
+}
+.app nav small {
+  padding-top: 16px;
+}
+.app nav button {
+  padding-block: 9px;
+}
+.app .bottom {
+  padding-top: 14px;
+}
+.app nav button[aria-current] {
+  background: #125051;
+  color: #89ffeb;
+}
+.app nav button b {
+  background: #65461d;
+  color: #ffe1a5;
+}
+.app .p0 {
+  background: #b86808;
+}
+.legend .p4 {
+  background: transparent;
+  border: 2px solid var(--red);
+}
+.legend .p5 {
+  border-radius: 0;
+  height: 3px;
+  width: 15px;
+  background: #3564d8;
+}
+.app .metric {
+  border-radius: 15px;
+}
+.app .metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px #12344314;
+}
+.app .metric,
+.app .primary {
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+.app .card {
+  border-radius: 16px;
+}
+.app .card > header {
+  min-height: 58px;
+}
+.app :focus-visible {
+  outline: 3px solid #309ce2;
+  outline-offset: 2px;
+}
+.app .avatar {
+  border-radius: 50%;
+  min-width: 36px;
+  height: 36px;
+}
+.mission,
+.route,
+.mast,
+.wordmark,
+.eyebrow,
+.flow,
+.portal,
+.gateway {
+  display: flex;
+  align-items: center;
+}
+.mission,
+.route,
+.mast {
+  justify-content: space-between;
+}
+.mission,
+.route {
+  gap: 15px;
+}
+.mission {
+  border-radius: 16px;
+  padding: 20px 24px;
+  flex-wrap: wrap;
+  background:
+    radial-gradient(ellipse at 95% 0%, #126661, transparent 65%), #0b263f;
+  color: white;
+}
+.mission h2,
+.mission small,
+.mast button,
+.pitch h1,
+.pitch .route small {
+  color: inherit;
+}
+.mission h2 {
+  margin: 6px 0;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+.mission small {
+  color: #cbe4eb;
+}
+.mission button,
+.mast button {
+  border-radius: 9px;
+  border: 1px solid #ffffff45;
+  padding: 9px 13px;
+  color: white;
+  font-size: 13px;
+}
+.mission button:hover,
+.mast button:hover {
+  background: #ffffff16;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 740;
+  letter-spacing: 1.45px;
+  gap: 8px;
+  color: var(--teal);
+}
+.mission .eyebrow,
+.pitch .eyebrow,
+.wordmark em,
+.pitch em {
+  color: #66edd2;
+}
+.gateway,
+.portal {
+  flex-direction: column;
+  align-items: stretch;
+}
+.gateway .mast {
+  height: 76px;
+  padding-inline: 5vw;
+  flex: none;
+  border: 0;
+}
+.wordmark {
+  font-size: 20px;
+  font-weight: 820;
+  letter-spacing: -0.6px;
+  gap: 6px;
+  color: white;
+}
+.wordmark svg {
+  margin-right: 6px;
+}
+.landing {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(325px, 425px);
+  align-items: center;
+  gap: 6vw;
+  padding: 5vh max(6vw, calc((100vw - 1270px) / 2));
+  background:
+    radial-gradient(ellipse at 2% 100%, #075056, transparent 56%),
+    linear-gradient(120deg, #091e33, #102f49);
+  color: white;
+}
+.pitch {
+  max-width: 660px;
+}
+.pitch h1 {
+  font-size: clamp(42px, 5.5vw, 80px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin: 26px 0;
+}
+.pitch p {
+  font-size: clamp(16px, 1.4vw, 21px);
+  color: #c0d8e5;
+  max-width: 535px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.pitch .primary,
+.pitch .outline {
+  padding: 13px 19px;
+  font-size: 14px;
+}
+.pitch .primary {
+  background: #55ebcd;
+  color: #06263b;
+}
+.pitch .primary:enabled:hover {
+  background: #87f9e2;
+}
+.pitch .outline {
+  border-color: #ffffff60;
+  color: white;
+  background: #ffffff06;
+}
+.pitch > small {
+  margin: 12px 0;
+  color: #c1dae5;
+}
+.pitch .route {
+  margin-top: 54px;
+  padding: 24px 0;
+  border-top: 1px solid #ffffff32;
+}
+.route > div {
+  display: grid;
+  gap: 7px;
+  font-weight: 650;
+}
+.route svg {
+  color: #64e4d3;
+}
+.route i {
+  flex: 1;
+  border-top: 1px dashed #81dfce;
+}
+.route small {
+  font-weight: 420;
+}
+.gateway .access {
+  padding: clamp(22px, 3vw, 42px);
+  color: var(--body);
+  box-shadow: 0 24px 80px #00111e55;
+}
+.access h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+.access p {
+  color: var(--muted);
+  margin: 0 0 23px;
+}
+.access form,
+.portalGrid form {
+  padding: 0;
+}
+.access input,
+.access select,
+.access .primary {
+  min-height: 45px;
+}
+.gateway > footer {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  justify-content: center;
+}
+.portal {
+  width: min(1180px, 94%);
+  margin: 32px auto;
+  gap: 20px;
+  flex: 1;
+}
+.portalGrid,
+.tiles,
+.sliders,
+.network,
+.matrix {
+  display: grid;
+  gap: 16px;
+}
+.portalGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.portalGrid .card {
+  padding: 26px;
+}
+.gateway p,
+.entry,
+.portalGrid,
+.network {
+  overflow-wrap: anywhere;
+}
+.app select:not(.select select) {
+  appearance: auto;
+  padding-right: 10px;
+  max-width: 100%;
+}
+.app .portalGrid select {
+  width: 100%;
+}
+.entry,
+.success,
+.tiles article,
+.chosen,
+.edges button {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  padding: 14px;
+}
+.entry p {
+  margin: 7px 0;
+}
+.success,
+.chosen,
+.edges .chosen {
+  color: var(--teal);
+  background: var(--soft);
+  border-color: var(--teal);
+  font-weight: 620;
+}
+.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.tiles b {
+  font-size: 19px;
+  color: var(--ink);
+}
+.tiles small {
+  text-transform: capitalize;
+  margin-bottom: 7px;
+}
+.sliders {
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+}
+progress {
+  accent-color: var(--teal);
+  width: 100%;
+  height: 10px;
+  display: block;
+  margin: 9px 0;
+}
+.routes {
+  max-height: 485px;
+  overflow: auto;
+}
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.flow svg {
+  color: var(--teal);
+}
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.matrix {
+  grid-template-columns: 200px repeat(8, minmax(78px, 1fr));
+  gap: 5px;
+  min-width: 900px;
+  align-items: stretch;
+  font-size: 13px;
+}
+.matrix button {
+  min-height: 42px;
+}
+.matrix button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+.network {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 0;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 20px;
+}
+.network > div:first-child {
+  background: #0c3145;
+  color: white;
+  padding: 20px;
+  border-radius: 14px;
+  position: relative;
+  margin-right: 35px;
+}
+.app .network > div:first-child b {
+  color: white;
+}
+.network > div:first-child small {
+  color: #c7e9ed;
+}
+.edges {
+  border-left: 2px solid var(--teal);
+  display: grid;
+  gap: 6px;
+  padding-left: 24px;
+  max-height: 410px;
+  overflow: auto;
+}
+.edges button {
+  position: relative;
+  background: var(--panel);
+  justify-content: space-between;
+  text-align: left;
+}
+.edges button:before,
+.network > div:first-child:after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  left: -25px;
+  border-top: 2px solid var(--teal);
+  top: 50%;
+}
+.network > div:first-child:after {
+  left: 100%;
+  width: 35px;
+}
+@media (max-width: 900px) {
+  .landing,
+  .portalGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing {
+    padding: 34px 6vw;
+  }
+  .pitch .route {
+    margin-top: 26px;
+  }
+  .access {
+    max-width: 500px;
+    width: 100%;
+  }
+  .mission {
+    padding: 17px;
+  }
+  .portalGrid .card {
+    padding: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .route {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .route small {
+    font-size: 10px;
+  }
+  .wordmark {
+    font-size: 16px;
+  }
+  .mast button {
+    padding: 7px;
+  }
+  .gateway .mast {
+    height: 62px;
+  }
+  .portal {
+    margin-top: 18px;
+  }
+  .network {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .network > div:first-child {
+    margin: 0;
+  }
+  .network > div:first-child:after {
+    display: none;
+  }
+  .edges {
+    padding-left: 15px;
+  }
+  .flow {
+    gap: 6px;
+    font-size: 12px;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .flow svg {
+    display: none;
+  }
+  .app .mission button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portalGrid .pair {
+    grid-template-columns: 1fr;
+  }
+  .portalGrid label {
+    min-width: 0;
+  }
+  .portal .between {
+    gap: 10px;
+  }
+  .gateway > footer {
+    font-size: 11px;
+  }
+}

@@ -29,13 +29,19 @@ export async function workflows(page) {
   await page.keyboard.press("Control+k");
   await page.locator("dialog input").fill("पानी");
   await click("Search with Param 2");
-  await page.getByText("Offline test mode").first().waitFor();
+  await page
+    .getByText(/Recorded Param 2/)
+    .first()
+    .waitFor();
   await page.locator(".result").first().click();
   await page.keyboard.press("Escape");
   await click("Review");
   const comparison = page.getByLabel("Comparison report");
   await click("Compare with Param 2");
-  await page.getByText("Offline test mode").first().waitFor();
+  await page
+    .getByText(/Recorded Param 2/)
+    .first()
+    .waitFor();
   await comparison.selectOption({ index: 1 });
   await comparison.selectOption({ index: 0 });
   await page.screenshot({ path: "audit/comparison.png" });

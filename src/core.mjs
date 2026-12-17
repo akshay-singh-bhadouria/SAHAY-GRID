@@ -85,7 +85,19 @@ export function match(a, b, similarity) {
     km,
     hours,
     sim,
-    eligible: km <= 5 && hours <= 24 && a.item === b.item && sim >= 0.45,
+    eligible:
+      ![a, b].some(
+        (r) =>
+          /(?:\bno (?:more |longer )?(?:need|water|food|blankets)|\bnot (?:needed|required)|already (?:delivered|fulfilled)|नहीं चाहिए|প্রয়োজন নেই)/iu.test(
+            r.text,
+          ) ||
+          (r.qty > 0 && r.sent >= r.qty),
+      ) &&
+      a.disaster === b.disaster &&
+      km <= 5 &&
+      hours <= 24 &&
+      a.item === b.item &&
+      sim >= 0.45,
   };
 }
 export function candidates(r, all, scores) {

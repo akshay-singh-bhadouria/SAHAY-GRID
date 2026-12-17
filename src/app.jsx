@@ -1,3 +1,6 @@
+import { Access, LanguagePicker } from "./portal.jsx";
+import { Heatmap, Flow, Scenario, Intelligence, Ledger } from "./insights.jsx";
+import { copy, translations, locale } from "./languages.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -65,6 +68,11 @@ import {
   evaluate,
 } from "./core.mjs";
 import "./style.css";
+import "@fontsource/noto-sans-gujarati/gujarati-400.css";
+import "@fontsource/noto-sans-kannada/kannada-400.css";
+import "@fontsource/noto-sans-malayalam/malayalam-400.css";
+import "@fontsource/noto-sans-gurmukhi/gurmukhi-400.css";
+import "./portal.css";
 import { evaluateMatches } from "./evaluation.mjs";
 const pages = [
   "Command centre",
@@ -74,6 +82,9 @@ const pages = [
   "Resource allocation",
   "Evaluation lab",
   "Activity log",
+  "Relationship explorer",
+  "Scenario lab",
+  "Database",
 ];
 const icons = [
   LayoutDashboard,
@@ -83,6 +94,9 @@ const icons = [
   Boxes,
   FlaskConical,
   History,
+  Radio,
+  Activity,
+  Layers,
 ];
 const items = [Droplets, Utensils, Cross, BedDouble, Tent];
 const fmt = (n) => n.toLocaleString("en-IN"),
@@ -106,11 +120,7 @@ const lang = (t) =>
         : /[\u0900-\u097f]/.test(t)
           ? "hi"
           : "en";
-const translations = {
-  hi: ["पेय जल", "भोजन के पैकेट", "चिकित्सा किट", "कंबल", "तंबू"],
-  bn: ["পানীয় জল", "খাবারের প্যাকেট", "চিকিৎসা কিট", "কম্বল", "তাঁবু"],
-  en: goods,
-};
+
 const open = (r) => r.status === "Verified" && r.qty > r.sent;
 const summary = ({ reports, centres }) =>
   goods.map((g, i) => {
@@ -238,13 +248,15 @@ function Pages({ rows, render, n = 8, headers }) {
 function ReliefMap({ d, area, full, inspect, allocate }) {
   const node = useRef(),
     map = useRef(),
-    [layers, set] = useState([true, true, true, true]),
+    [layers, set] = useState([true, true, true, true, true, true]),
     [show, toggle] = useState(false);
   const keys = [
     "Requests",
     "Supply centres",
     "Verified clusters",
     "Proposed links",
+    "Shortages",
+    "Reserved routes",
   ];
   useEffect(() => {
     let m = (map.current = L.map(node.current, {
@@ -400,7 +412,35 @@ function ReliefMap({ d, area, full, inspect, allocate }) {
       ),
     );
     const requests = d.reports.filter(open);
+    if (layers[5])
+      for (const a of d.allocations.filter((x) => !x.fulfilled)) {
+        const r = d.reports.find((x) => x.id === a.id);
+        if (r)
+          L.polyline([places[r.place], places[a.centre]], {
+            color: "#3564d8",
+            weight: 2,
+          })
+            .bindTooltip(
+              "Reserved · #" + r.id + " · " + a.qty + " " + units[a.item],
+            )
+            .on("click", () => inspect(r))
+            .addTo(group);
+      }
     for (let r of requests) {
+      const shortage =
+        r.qty -
+        r.sent -
+        d.transfers.filter((t) => t.id === r.id).reduce((n, t) => n + t.qty, 0);
+      if (shortage > 0 && layers[4])
+        L.circleMarker(places[r.place], {
+          radius: 21,
+          color: "#bc2929",
+          weight: 2,
+          fillOpacity: 0.12,
+        })
+          .bindTooltip(shortage + " " + units[r.item] + " uncovered · #" + r.id)
+          .on("click", () => inspect(r))
+          .addTo(group);
       const merged = d.reports.some((x) => x.parent === r.id);
       pin(
         r.place,
@@ -600,7 +640,7 @@ function Feed({ events, short }) {
                   <Icon />
                 </span>
                 <div>
-                  {e.text}
+                  {e.text} {e.actor && <small>{e.actor}</small>}
                   <small title={new Date(e.time).toLocaleString()}>
                     {short ? age(e.time) : new Date(e.time).toLocaleString()}
                   </small>
@@ -700,7 +740,8 @@ function ParamAction({ job, title, local }) {
         {job.loading
           ? "Waiting for embeddings…"
           : job.scores
-            ? "Param 2 · cosine similarity · " +
+            ? (job.source || "Param 2") +
+              " · cosine similarity · " +
               job.ms +
               " ms including cache reads"
             : local}
@@ -709,6 +750,8 @@ function ParamAction({ job, title, local }) {
   );
 }
 function ReportForm({ save, busy }) {
+  const l = React.useContext(Language),
+    t = copy[l];
   let [i, set] = useState(0);
   const [text, edit] = useState("");
   const category = useParam({ action: "category", text });
@@ -721,7 +764,12 @@ function ReportForm({ save, busy }) {
       }}
     >
       <label>
-        Original report
+        {t[8]}
+        <small>{t[21]}</small>
+        <small>
+          Use fictional details only. Param 2 comparisons can send synthetic
+          messages to BharatGen.
+        </small>
         <textarea
           name="text"
           value={text}
@@ -736,7 +784,7 @@ function ReportForm({ save, busy }) {
           <ParamAction
             job={category}
             title="Suggest resource with Param 2"
-            local="Choose a resource manually or compare the report with the five category names."
+            local="Review the ranked categories and select the correct resource. You can always choose manually."
           />
           {category.scores && (
             <div className="wrap row">
@@ -749,7 +797,7 @@ function ReportForm({ save, busy }) {
                     key={k}
                     onClick={() => set(+k)}
                   >
-                    {goods[k]} · {v.toFixed(3)}
+                    {translations[l][k]} · {v.toFixed(3)}
                   </button>
                 ))}
             </div>
@@ -757,7 +805,7 @@ function ReportForm({ save, busy }) {
         </>
       )}
       <label>
-        Location
+        {t[9]}
         <Select
           title="Location"
           name="place"
@@ -767,21 +815,34 @@ function ReportForm({ save, busy }) {
       </label>
       <div className="pair">
         <label>
-          Resource
-          <Select
-            title="Resource"
+          {t[10]}
+          <select
+            aria-label="Resource"
             value={goods[i]}
-            options={goods}
-            onChange={(g) => set(goods.indexOf(g))}
-          />
+            onChange={(e) => set(goods.indexOf(e.target.value))}
+          >
+            {goods.map((g, k) => (
+              <option key={g} value={g}>
+                {translations[l][k]}
+              </option>
+            ))}
+          </select>
         </label>
         <label>
-          Quantity ({units[i]})
+          {t[11]} ({units[i]})
           <input type="number" name="qty" required min="1" max="100000" />
         </label>
       </div>
       <label>
-        Priority
+        {t[19]}
+        <select name="disaster">
+          <option>Flood relief</option>
+          <option>Cyclone relief</option>
+          <option>Temporary camp</option>
+        </select>
+      </label>
+      <label>
+        {t[20]}
         <Select
           title="Priority"
           options={["Normal", "High", "Critical"]}
@@ -790,7 +851,7 @@ function ReportForm({ save, busy }) {
         />
       </label>
       <button className="primary" disabled={busy}>
-        Submit for verification
+        {t[12]}
       </button>
     </form>
   );
@@ -819,7 +880,10 @@ function Review({ r, d, confirm, allocate }) {
           #{a.id} · {label(a.place)}
         </b>
         <small>{new Date(a.time).toLocaleString()}</small>
-        <p lang={lang(a.text)}>{a.text}</p>
+        <p lang={lang(a.text)} dir="auto">
+          {a.text}
+        </p>
+        <small>{a.disaster}</small>
         <b>
           <Resource i={a.item} /> · {a.qty} {units[a.item]}
         </b>
@@ -903,7 +967,7 @@ function Review({ r, d, confirm, allocate }) {
             {r.item === m.x.item ? "Same resource" : "Different resources"}.{" "}
             {m.eligible
               ? "All rules pass. Check whether both messages describe the same need."
-              : "Pair fails one or more rules. Linking is disabled."}
+              : "Check event, remaining demand, negation, location, category, time and score. Linking is disabled."}
           </div>
           <small>
             {job.scores
@@ -979,13 +1043,11 @@ function Review({ r, d, confirm, allocate }) {
   );
 }
 
-function CloudStatus() {
-  const probe = useParam({ action: "probe" });
+function useCloudStatus(now, open) {
   const [state, set] = useState(null);
   const [attempt, reload] = useState(0);
   useEffect(() => {
     let active = true;
-    set(null);
     fetch("/api/bharatgen/status", {
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
@@ -1003,10 +1065,24 @@ function CloudStatus() {
     return () => {
       active = false;
     };
-  }, [attempt]);
+  }, [attempt, now, open]);
+  return [
+    state,
+    () => {
+      set(null);
+      reload((n) => n + 1);
+    },
+  ];
+}
+
+function CloudStatus({ state, refresh }) {
+  const probe = useParam({ action: "probe" });
   return (
     <div className="stack">
-      <h3>Param 2 Embedding · {state?.connection || "Checking"}</h3>
+      <h3>
+        Param 2 Embedding ·{" "}
+        {state?.error ? "Unavailable" : state?.connection || "Checking"}
+      </h3>
       <p>
         Param 2 actions send uncached text to BharatGen. Reports are simulated.
         Local dictionary checks run independently.
@@ -1033,11 +1109,7 @@ function CloudStatus() {
         {state?.entries ?? 0} cached vectors · {state?.hits ?? 0} cache hits
         since start. Settings indicate presence only.
       </small>
-      <button
-        disabled={!state}
-        className="outline"
-        onClick={() => reload(attempt + 1)}
-      >
+      <button disabled={!state} className="outline" onClick={refresh}>
         <RefreshCw />
         Refresh local status
       </button>
@@ -1046,7 +1118,7 @@ function CloudStatus() {
         disabled={probe.loading}
         onClick={async () => {
           await probe.run();
-          reload(attempt + 1);
+          refresh();
         }}
       >
         {probe.loading ? "Testing…" : "Test live connection"}
@@ -1369,7 +1441,7 @@ function Allocation({ d, initial, confirm }) {
       </Card>
       <NetworkPlan d={d} confirm={confirm} />
       <Card title="Inventory by centre">
-        <Receipt d={d} confirm={confirm} />
+        {d.centres.length > 0 && <Receipt d={d} confirm={confirm} />}
         <Pages
           rows={d.centres}
           headers={[
@@ -1408,7 +1480,16 @@ function Allocation({ d, initial, confirm }) {
               <td>
                 {a.stock} → {a.stock - a.qty}
               </td>
-              <td>{new Date(a.time).toLocaleString()}</td>
+              <td>
+                {new Date(a.time).toLocaleString()}
+                <small>
+                  {a.fulfilled
+                    ? "Fulfilled"
+                    : a.accepted
+                      ? "Accepted"
+                      : "Reserved"}
+                </small>
+              </td>
             </tr>
           )}
         />
@@ -1465,7 +1546,9 @@ function Benchmark({ report }) {
         <small>
           Param 2 ·{" "}
           {report.cloud.status === "validated"
-            ? report.cloud.dimension + " dimensions · " + report.cloud.network.n +
+            ? report.cloud.dimension +
+              " dimensions · " +
+              report.cloud.network.n +
               " cloud requests · median " +
               report.cloud.network.medianMs +
               " ms · p95 " +
@@ -1473,7 +1556,10 @@ function Benchmark({ report }) {
               " ms"
             : "NOT EVALUATED · " + report.cloud.reason}
         </small>
-        <small>These results describe a small simulation. Field performance has not been evaluated.</small>
+        <small>
+          These results describe a small simulation. Field performance has not
+          been evaluated.
+        </small>
       </div>
       {view === "Resource matching" ? (
         <Pages
@@ -1603,6 +1689,7 @@ function Lab() {
   return (
     <>
       <Benchmark report={report} />
+      <Heatmap report={report} />
       <Card
         title="Local dictionary comparison"
         action={
@@ -1826,7 +1913,7 @@ function SearchBox({ d, inspect, go }) {
         <ParamAction
           job={job}
           title="Search with Param 2"
-          local="Local keyword and dictionary results · Enter for Param 2"
+          local="Fictional queries only · Enter sends the query for Param 2 comparison"
         />
       )}
       {pages.map(
@@ -1857,9 +1944,10 @@ function SearchBox({ d, inspect, go }) {
     </div>
   );
 }
-function App() {
+function App({ user, controls }) {
   const [d, data] = useState(null),
     [err, error] = useState(""),
+    [connected, backend] = useState(null),
     [busy, lock] = useState(false),
     [page, pageSet] = useState(
       Math.max(0, pages.indexOf(decodeURI(location.hash.slice(1)))),
@@ -1868,7 +1956,7 @@ function App() {
     [collapsed, collapse] = useState(false),
     [mobile, drawer] = useState(false),
     [dark, theme] = useState(localStorage.theme === "dark"),
-    [language, prefer] = useState(localStorage.language || "en"),
+    [language, prefer] = useState(locale),
     [notice, toast] = useState(""),
     [filter, setFilter] = useState("All statuses"),
     [query, search] = useState(""),
@@ -1876,6 +1964,50 @@ function App() {
     [region, regionSet] = useState("All areas"),
     [now, tick] = useState(Date.now());
   const [mapResource, setMapResource] = useState("All resources");
+  const [cloud, refreshCloud] = useCloudStatus(
+    now,
+    modal?.type === "BharatGen Cloud",
+  );
+  const cloudLabel = !cloud
+    ? "Checking…"
+    : cloud.connection === "validated"
+      ? "Validated"
+      : cloud.connection === "failed"
+        ? "Failed"
+        : cloud.connection === "untested"
+          ? "Untested"
+          : "Unavailable";
+  const indicators = (
+    <>
+      <span>
+        <i />
+        Simulation Mode
+      </span>
+      <span
+        className={connected === false ? "bad" : connected ? "connected" : ""}
+      >
+        <i />
+        Backend{" "}
+        {connected === false
+          ? "Unavailable"
+          : connected
+            ? "Connected"
+            : "Connecting…"}
+      </span>
+      <span
+        className={
+          cloud?.connection === "validated"
+            ? "connected"
+            : cloud?.error || cloud?.connection === "failed"
+              ? "bad"
+              : ""
+        }
+      >
+        <i />
+        BharatGen Param 2 Cloud <b>{cloudLabel}</b>
+      </span>
+    </>
+  );
   const resourceIndex = page === 1 ? goods.indexOf(mapResource) : -1;
   const scope = React.useMemo(() => {
     if (!d || page > 1) return null;
@@ -1918,7 +2050,12 @@ function App() {
             }
           : { signal: AbortSignal.timeout(6000) },
       );
+      if (res.status === 401) {
+        location.reload();
+        return;
+      }
       let next = await res.json();
+      backend(res.status < 500);
       if (!res.ok) throw Error(next.error);
       data((old) => (old && old.rev >= next.rev ? old : next));
       error("");
@@ -1926,7 +2063,7 @@ function App() {
         show(null);
         toast(
           b.action === "add"
-            ? "Report added to verification queue"
+            ? "Report #" + next.reports[0].id + " added to verification"
             : b.action === "receive"
               ? "Stock received"
               : b.action === "plan"
@@ -1937,6 +2074,8 @@ function App() {
         );
       }
     } catch (e) {
+      if (!b || e instanceof TypeError || e.name === "TimeoutError")
+        backend(false);
       error(
         e.message === "Failed to fetch" ? "Local API unavailable" : e.message,
       );
@@ -2042,7 +2181,7 @@ function App() {
             onClick={() => show({ type: "New report" })}
           >
             <Plus />
-            New report
+            {copy[language][6]}
           </button>
         )}
       </div>
@@ -2067,6 +2206,35 @@ function App() {
         </div>
         {page === 0 ? (
           <>
+            <div className="mission">
+              <div>
+                <div className="eyebrow">
+                  SIMULATION ·{" "}
+                  {user.demo ? "JUDGE WORKSPACE" : "LOCAL ACCOUNTS"}
+                </div>
+                <h2>
+                  {queue.length
+                    ? queue.length + " reports need verification"
+                    : active.length
+                      ? active.length + " requests need supplies"
+                      : "Review reserved deliveries"}
+                </h2>
+                <small>
+                  {scope.transfers.length} proposed transfers ·{" "}
+                  {alloc.filter((a) => !a.fulfilled).length} reserved ·{" "}
+                  {alloc.filter((a) => a.fulfilled).length} fulfilled
+                </small>
+              </div>
+              <div className="row wrap">
+                <button onClick={() => go(7)}>
+                  <Radio /> Param 2 explorer
+                </button>
+                <button onClick={() => show({ type: "Workspace access" })}>
+                  {user.demo ? "Switch demo role" : "Account"}
+                  <ArrowRight />
+                </button>
+              </div>
+            </div>
             <div className="metrics">
               {[
                 ["Total reports", rows, Files, "#0d9488", 2],
@@ -2241,9 +2409,18 @@ function App() {
             />
           </Card>
         ) : page === 4 ? (
-          <Allocation d={d} initial={target} confirm={confirm} />
+          <>
+            <Allocation d={d} initial={target} confirm={confirm} />
+            <Flow transfers={plan(d)} />
+          </>
         ) : page === 5 ? (
           <Lab />
+        ) : page === 7 ? (
+          <Intelligence {...{ d, useParam, ParamAction, inspect }} />
+        ) : page === 8 ? (
+          <Scenario d={d} />
+        ) : page === 9 ? (
+          <Ledger {...{ d, cloud, inspect }} />
         ) : (
           <Card title="All operational events">
             <Feed events={d.events} />
@@ -2302,7 +2479,13 @@ function App() {
                     onClick={() => go(i)}
                   >
                     <Icon />
-                    <span>{p}</span>
+                    <span>
+                      {{
+                        1: copy[language][17],
+                        2: copy[language][16],
+                        3: copy[language][18],
+                      }[i] || p}
+                    </span>
                     {i === 3 && counts > 0 && <b>{counts}</b>}
                   </button>
                 </React.Fragment>
@@ -2332,22 +2515,8 @@ function App() {
               <span>Language</span>
               <ChevronRight />
             </button>
-            <div
-              title={err ? "API error" : "Simulation / local API"}
-              className="status"
-            >
-              <div>
-                <i />
-                Simulation mode
-              </div>
-              <small className={err ? "bad" : ""}>
-                <i />
-                {err
-                  ? "API unavailable"
-                  : d
-                    ? "Local API connected"
-                    : "Connecting…"}
-              </small>
+            <div className="status" aria-live="polite">
+              {indicators}
             </div>
           </div>
         </aside>
@@ -2397,15 +2566,18 @@ function App() {
               <Bell />
               {!!counts && <i />}
             </button>
-            <span className="avatar" title="Operations coordinator">
-              OC
-            </span>
+            <button
+              className="avatar"
+              title="Account and demo roles"
+              onClick={() => show({ type: "Workspace access" })}
+            >
+              {user.name.slice(0, 2).toUpperCase()}
+            </button>
           </div>
           <main>
-            <small className="compactStatus">
-              Simulation mode Â·{" "}
-              {err ? "API error" : d ? "Local API connected" : "Connecting"}
-            </small>
+            <div className="status compactStatus" aria-live="polite">
+              {indicators}
+            </div>
             {err && (
               <div role="alert" className="between bad">
                 {err}
@@ -2462,8 +2634,16 @@ function App() {
                   Allocation planner
                 </button>
               </div>
+            ) : modal.type === "Workspace access" ? (
+              <div className="stack">
+                <h3>
+                  {user.name} · {user.role}
+                </h3>
+                {controls}
+                <small>Prototype only · No official emergency dispatch</small>
+              </div>
             ) : modal.type === "BharatGen Cloud" ? (
-              <CloudStatus />
+              <CloudStatus state={cloud} refresh={refreshCloud} />
             ) : modal.type === "New report" ? (
               <>
                 {err && (
@@ -2478,20 +2658,13 @@ function App() {
             ) : (
               <div className="stack">
                 <label>
-                  Resource labels in reports and shortages
-                  <Select
-                    title="Resource language"
-                    value={language}
-                    options={["en", "hi", "bn"]}
-                    onChange={(v) => {
-                      prefer(v);
-                      localStorage.language = v;
-                    }}
-                  />
+                  Interface language
+                  <LanguagePicker language={language} change={prefer} />
                 </label>
                 <p>
-                  English (en), हिन्दी (hi), বাংলা (bn). Original messages stay
-                  unchanged. Navigation stays in English.
+                  Key citizen forms, navigation and resource labels use fixed
+                  translations. Specialist tools remain in English. Original
+                  messages are preserved.
                 </p>
                 <div lang={language}>{translations[language].join(" · ")}</div>
               </div>
@@ -2502,4 +2675,6 @@ function App() {
     </Language.Provider>
   );
 }
-createRoot(document.querySelector("#root")).render(<App />);
+createRoot(document.querySelector("#root")).render(
+  <Access {...{ App, ReportForm, Language, Lab }} />,
+);

@@ -1,6 +1,6 @@
 # SAHAY GRID evaluation
 
-The [recorded JSON](public/benchmark.json) contains the per-example ranks, labels, duplicate scores and timings. The run started on 16 December 2026 at 16:42:20 UTC under Node v26.13.0. The benchmark used a live BharatGen Param 2 Embedding service with **synthetic inputs**. The response validator recorded 2,048 dimensions. No operational outcomes or production deployments were evaluated.
+The [recorded JSON](evaluation/benchmark.json) contains the per-example ranks, labels, duplicate scores and timings. The run started on 16 December 2026 at 16:42:20 UTC under Node v26.13.0. The benchmark used a live BharatGen Param 2 Embedding service with **synthetic inputs**. The response validator recorded 2,048 dimensions. No operational outcomes or production deployments were evaluated.
 
 ## Retrieval
 
@@ -55,4 +55,14 @@ Each size uses six centres and ten local runs. The final deterministic plan per 
 
 These small developer-authored fixtures lack independent annotation and field validation. The language samples are too small to support language-level performance claims. Timings depend on hardware, network conditions and cache state. The results do not establish reliability in emergencies.
 
-For a fresh run, use a separate project copy, install dependencies and configure an authorized local credential as described in the [README](README.md). Run `npm run verify:live` and then `npm run benchmark`. Both live access and a working deployment are required for fresh Param 2 scores. Preserve the submitted JSON before running any benchmark command.
+For a fresh run, use a separate project copy, install dependencies and configure an authorized local credential as described in the [README](README.md). Run `npm run verify:live` and then `npm run benchmark`. Both live access and a working deployment are required for fresh Param 2 scores. New runs write benchmark-latest.json. The application continues to show the historical evidence.
+
+## Version 2 extensions
+
+The [new retrieval file](evaluation/extension.json) keeps ten separate, developer-authored queries out of the original development set. The labels are fixed by hand. There is no independent translation review. Gujarati, Kannada, Malayalam and Punjabi have two cases each. Hindi and Bengali have one each. No language-level estimate from this set is statistically reliable.
+
+The eight columns use the same candidate order as the original JSON. Each row contains the query, target index, scores and first result index per method. Indices start at zero and −1 means no positive score. Word overlap scored 0/10, unfiltered deterministic dictionary matching 2/10, unconstrained Param 2 10/10 and Param 2 with the historical eligibility gate 10/10. These results stay separate from the original 24. The extension's deterministic baseline omits geographic filtering. Use `npm run extension` to reproduce in a separate copy.
+
+The [stress file](evaluation/negatives.json) contains one positive and eight negatives. Similarity alone at 0.45 classified only the positive correctly. Metadata and explicit phrase checks yielded eight correct decisions, including both English and Hindi negation, and one incorrect link candidate. “Water for another school” has cosine 0.9172 against “Water for school”. A neighbourhood, category and timestamp cannot distinguish two school buildings. Human review is mandatory. This deliberately adversarial set tests known rules and has no independent holdout status.
+
+The [fixed comparison matrix](evaluation/replay.json) uses 38 distinct strings from the synthetic seed, resources, supplier inventories and example queries. A score can be replayed only for the exact ordered input pair. The guided messages and suppliers have additional scores in the extension file. A replay cannot update cloud health. The original benchmark reported 172 cache hits, 62 stored vectors and 53 timed cloud calls. These are historical counts from a mixed workload, including a forced probe and repeated calls.

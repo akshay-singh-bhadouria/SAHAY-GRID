@@ -9,6 +9,7 @@ node_modules/
 .env~*
 !/.env.example
 *.sqlite*
+public/index.html
 public/app.js
 public/app.css
 public/*.woff2
@@ -19,3 +20,6 @@ public/*.png
 *.log
 .cache/
 audit/
+
+public/*.woff
+benchmark-latest.json

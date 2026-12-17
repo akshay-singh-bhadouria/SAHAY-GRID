@@ -299,7 +299,7 @@ try {
 } finally {
   db.close();
 }
-writeFileSync("public/benchmark.json", JSON.stringify(report, null, 2));
+writeFileSync("benchmark-latest.json", JSON.stringify(report, null, 2));
 console.log(report.cloud, report.allocation);
 for (const [name, result] of Object.entries(report.workflows))
   console.log(name, result?.accuracy ?? "NOT EVALUATED");

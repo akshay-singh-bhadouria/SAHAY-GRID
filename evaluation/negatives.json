@@ -1,0 +1,161 @@
+{
+  "anchor": {
+    "text": "Water for school",
+    "place": "Howrah",
+    "qty": 40,
+    "sent": 0,
+    "time": 0,
+    "item": 0,
+    "disaster": "Flood relief"
+  },
+  "rows": [
+    {
+      "reason": "Same school",
+      "expected": true,
+      "candidate": {
+        "text": "পানি দরকার স্কুলে",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.8897198745393583,
+      "model": true,
+      "hybrid": true
+    },
+    {
+      "reason": "Far away",
+      "expected": false,
+      "candidate": {
+        "text": "Water for school",
+        "place": "Rajpur",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.9999999999999998,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "Wrong category",
+      "expected": false,
+      "candidate": {
+        "text": "Water for school",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 1,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.9999999999999998,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "Already supplied",
+      "expected": false,
+      "candidate": {
+        "text": "Water for school",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 40,
+        "time": 0,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.9999999999999998,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "Later event",
+      "expected": false,
+      "candidate": {
+        "text": "Water for school",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 0,
+        "disaster": "Cyclone relief"
+      },
+      "sim": 0.9999999999999998,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "Explicit negation",
+      "expected": false,
+      "candidate": {
+        "text": "Water is not needed at school",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.8767717434742923,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "No longer required",
+      "expected": false,
+      "candidate": {
+        "text": "स्कूल में पानी नहीं चाहिए",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.8645455348790984,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "Outside time window",
+      "expected": false,
+      "candidate": {
+        "text": "Water for school",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 90000000,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.9999999999999998,
+      "model": true,
+      "hybrid": false
+    },
+    {
+      "reason": "Different schools",
+      "expected": false,
+      "candidate": {
+        "text": "Water for another school",
+        "place": "Howrah",
+        "qty": 40,
+        "sent": 0,
+        "time": 0,
+        "item": 0,
+        "disaster": "Flood relief"
+      },
+      "sim": 0.9172148511301432,
+      "model": true,
+      "hybrid": true
+    }
+  ],
+  "summary": {
+    "model": 1,
+    "hybrid": 8
+  }
+}
