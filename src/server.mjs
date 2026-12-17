@@ -429,7 +429,8 @@ createServer(async (req, res) => {
       "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
     );
     if (!/^(127\.0\.0\.1|localhost):\d+$/.test(host))
-      throw new Denied("Local access only");
+            if (!process.env.VERCEL) throw new Denied("Local access only");
+
     if (req.url.startsWith("/api")) {
       res.setHeader("Content-Type", "application/json");
       res.setHeader("Cache-Control", "no-store");
