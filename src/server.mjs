@@ -8,10 +8,9 @@ import {
 } from "./storage.mjs";
 import { identity, Denied, limit } from "./identity.mjs";
 import { cases } from "./core.mjs";
-const evidence = JSON.parse(readFileSync("evaluation/extension.json", "utf8"));
-const recordedPairs = JSON.parse(
-  readFileSync("evaluation/replay.json", "utf8"),
-);
+import evidence from "../evaluation/extension.json" with { type: "json" };
+import recordedPairs from "../evaluation/replay.json" with { type: "json" };
+
 const replay = (x, y) =>
   evidence.demo.find(([a, b]) => x === a && y === b)?.[2] ??
   recordedPairs.scores[recordedPairs.texts.indexOf(x)]?.[
