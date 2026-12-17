@@ -46,7 +46,8 @@ const key = (text) =>
       [deployment.endpoint, deployment.modelId, normalized(text)].join("\0"),
     )
     .digest("hex");
-export function engine(path = process.env.SAHAY_CACHE || "embeddings.sqlite") {
+export function engine(path = process.env.SAHAY_CACHE || (process.env.VERCEL ? "/tmp/embeddings.sqlite" : "embeddings.sqlite")) {
+
   const db = new DatabaseSync(path);
   db.exec(
     "PRAGMA busy_timeout=5000;CREATE TABLE IF NOT EXISTS vectors(hash TEXT PRIMARY KEY,model TEXT,dim INTEGER,vector TEXT,created INTEGER)",
