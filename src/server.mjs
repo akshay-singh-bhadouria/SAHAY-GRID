@@ -37,15 +37,20 @@ if (!process.env.VERCEL && existsSync("src/index.html")) {
   copyFileSync("src/index.html", "public/index.html");
 }
 
-await build({
-  entryPoints: ["src/app.jsx"],
-  bundle: true,
-  outdir: "public",
-  loader: { ".woff2": "file", ".woff": "file", ".png": "file" },
-  define: { "process.env.NODE_ENV": '"production"' },
-  minify: true,
-});
-const db = new DatabaseSync(process.env.SAHAY_DB || "operations.sqlite");
+if (!process.env.VERCEL && existsSync("src/app.jsx")) {
+  await build({
+    entryPoints: ["src/app.jsx"],
+    bundle: true,
+    outdir: "public",
+    loader: { ".woff2": "file", ".woff": "file", ".png": "file" },
+    define: { "process.env.NODE_ENV": '"production"' },
+    minify: true,
+  });
+}
+const db = new DatabaseSync(
+  process.env.SAHAY_DB || (process.env.VERCEL ? "/tmp/operations.sqlite" : "operations.sqlite")
+);
+
 db.exec("CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY, data TEXT)");
 const read = () =>
   JSON.parse(
