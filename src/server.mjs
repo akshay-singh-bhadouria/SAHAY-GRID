@@ -33,7 +33,10 @@ import {
   plan,
   label,
 } from "./core.mjs";
-copyFileSync("src/index.html", "public/index.html");
+if (!process.env.VERCEL && existsSync("src/index.html")) {
+  copyFileSync("src/index.html", "public/index.html");
+}
+
 await build({
   entryPoints: ["src/app.jsx"],
   bundle: true,
