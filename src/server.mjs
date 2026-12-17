@@ -441,7 +441,8 @@ createServer(async (req, res) => {
           req.headers.origin !== "http://" + host ||
           req.headers["content-type"] !== "application/json"
         )
-          throw new Denied("Invalid origin or content type");
+                 if (!process.env.VERCEL) throw new Denied("Invalid origin or content type");
+
         let body = "";
         req.setEncoding("utf8");
         for await (const chunk of req) {
